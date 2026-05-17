@@ -1,0 +1,59 @@
+{
+  "name": "race-safe-task",
+  "version": "0.1.0",
+  "description": "Tiny TypeScript utility to prevent stale async results and race conditions in UI code.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --clean --sourcemap",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:types": "tsc -p tsconfig.test-d.json --noEmit",
+    "check": "npm run typecheck && npm run test:types && npm run test && npm run build",
+    "release:dry": "npm publish --dry-run",
+    "prepublishOnly": "npm run check"
+  },
+  "keywords": [
+    "async",
+    "race-condition",
+    "stale-result",
+    "abort-controller",
+    "fetch",
+    "promise",
+    "typescript",
+    "frontend",
+    "ui",
+    "zero-dependency"
+  ],
+  "author": "kiselevich-stas",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kiselevich-stas/race-safe-task.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kiselevich-stas/race-safe-task/issues"
+  },
+  "homepage": "https://github.com/kiselevich-stas/race-safe-task#readme",
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

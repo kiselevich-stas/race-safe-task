@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+.env
+.DS_Store
+.idea/
+.vscode/
+*:Zone.Identifier

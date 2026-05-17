@@ -1,0 +1,9 @@
+src/
+tests/
+docs/
+examples/
+.github/
+coverage/
+node_modules/
+*.tgz
+*.log
